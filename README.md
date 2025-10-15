@@ -2,6 +2,10 @@
 
 A team management application with approval workflows built with Next.js, MongoDB, and Tailwind CSS.
 
+## 🚀 Live Demo
+
+**[View Live Application](https://aprosoft-assignment.vercel.app/)**
+
 ## Features
 
 - Complete CRUD operations for teams
