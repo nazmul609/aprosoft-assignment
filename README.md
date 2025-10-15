@@ -1,36 +1,127 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Team Status Management System
 
-## Getting Started
+A team management application with approval workflows built with Next.js, MongoDB, and Tailwind CSS.
 
-First, run the development server:
+## Features
+
+- Complete CRUD operations for teams
+- Manager and Director approval system (3-state checkbox)
+- Drag and drop team reordering
+- Master-detail view for team members
+- Search functionality
+- Bulk delete operations
+- Form validation
+- Responsive design
+
+## Tech Stack
+
+- **Next.js 15** - React framework
+- **MongoDB** - Database (via Mongoose)
+- **Tailwind CSS 4** - Styling
+
+## Setup
+
+### Prerequisites
+
+- Node.js (v18+)
+- MongoDB (local or Atlas)
+
+### Installation
+
+1. **Install dependencies:**
+
+```bash
+npm install
+```
+
+2. **Configure MongoDB:**
+
+Create `.env.local` file:
+
+```env
+MONGODB_URI=mongodb://localhost:27017/aprosoft_teams
+```
+
+For MongoDB Atlas:
+
+```env
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/aprosoft_teams?retryWrites=true&w=majority
+```
+
+3. **Start development server:**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. **Open browser:**
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usage
 
-## Learn More
+### Create Team
 
-To learn more about Next.js, take a look at the following resources:
+- Click "+ New Team"
+- Fill in team name and description
+- Add team members (name, gender, DOB, contact)
+- Click "Save Team"
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Manage Teams
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Edit:** Click Edit button
+- **Delete:** Click Delete button or use bulk delete
+- **Reorder:** Drag rows using the ⇅ icon
+- **Search:** Type in search box
+- **Approve:** Click circles under Manager/Director columns
+  - Gray = No Action
+  - Green ✓ = Approved
+  - Red ✕ = Not Approved
 
-## Deploy on Vercel
+### View Members
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Click ▶ arrow next to team name to expand
+- Members show: Name, Gender, DOB, Contact Number
+- Delete members using Delete button
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/teams/          # API endpoints
+│   ├── teams/              # Team pages (new, edit)
+│   └── page.js             # Main listing page
+├── components/
+│   ├── ApprovalCheckbox.js # 3-state approval
+│   ├── Loader.js           # Loading spinner
+│   └── TeamMemberRow.js    # Member form row
+├── lib/
+│   └── mongodb.js          # Database connection
+└── models/
+    └── Team.js             # Team schema
+```
+
+## Database Schema
+
+```javascript
+Team {
+  teamName: String (required)
+  description: String (required)
+  members: [{
+    name: String (required)
+    gender: String (required) // Male, Female, Other
+    dateOfBirth: String (required)
+    contactNo: String (required)
+  }]
+  managerApproval: String // pending, approved, notApproved
+  directorApproval: String // pending, approved, notApproved
+  order: Number
+  timestamps: true
+}
+```
+
+---
+
